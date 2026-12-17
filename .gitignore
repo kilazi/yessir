@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+/yessir-demo/
+/yessir/state/
+/yessir/lanes/
+/yessir/reports/
+/yessir/drafts/
+.leakgate-deny

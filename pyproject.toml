@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yessir"
+version = "0.1.0"
+description = "A proactive mailbox: it reads the request, does the work in a git worktree, tests it on staging and drafts your reply."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Kilazi"}]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["ai-agents", "claude-code", "codex", "email", "automation", "git-worktree"]
+
+[project.optional-dependencies]
+shots = ["playwright>=1.40"]
+
+[project.urls]
+Source = "https://github.com/kilazi/yessir"
+
+[project.scripts]
+yessir = "yessir.cli:main"
+
+[tool.setuptools]
+packages = ["yessir", "yessir.adapters"]
+
+[tool.setuptools.package-data]
+yessir = ["prompts/*.md", "rules/*.md", "facts/*.md", "templates/*", "env.example",
+          "demo_data/app/*", "demo_data/inbox/*", "demo_data/sent/*", "demo_data/fixtures.json"]

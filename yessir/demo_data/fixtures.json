@@ -1,0 +1,148 @@
+[
+ {
+  "match": [
+   "cart",
+   "button",
+   "cut"
+  ],
+  "edits": [
+   {
+    "file": "style.css",
+    "old": ".add{display:block;width:480px;",
+    "new": ".add{display:block;width:100%;max-width:480px;"
+   },
+   {
+    "file": "shop.html",
+    "old": "getElementById('add-btn')",
+    "new": "getElementById('addBtn')"
+   }
+  ],
+  "result": {
+   "summary": "Add to cart works on phones again and fits the screen. Both reports were the same page: the button was wider than a phone and its tap handler pointed at an element that does not exist.",
+   "changes": [
+    {
+     "what": "The button now fits any screen width (full width up to 480px).",
+     "why": "It had a fixed 480px width, wider than a 390px phone, so customers had to scroll sideways to find it.",
+     "files": [
+      "style.css"
+     ],
+     "request_ids": [
+      "demo-02"
+     ]
+    },
+    {
+     "what": "Tapping Add to cart puts the bag in the cart and opens the checkout.",
+     "why": "The tap handler looked for id add-btn while the button's id is addBtn, so the script stopped with an error and the tap did nothing.",
+     "files": [
+      "shop.html"
+     ],
+     "request_ids": [
+      "demo-01"
+     ]
+    }
+   ],
+   "test_steps": [
+    {
+     "where": "shop.html",
+     "what": "On a phone, open the shop page",
+     "expect": "The brown Add to cart button is fully visible, no sideways scrolling",
+     "check": "document.documentElement.scrollWidth <= window.innerWidth + 1 && document.getElementById('addBtn').getBoundingClientRect().right <= window.innerWidth",
+     "highlight": "#addBtn"
+    },
+    {
+     "where": "shop.html",
+     "what": "Tap Add to cart",
+     "expect": "You land on the checkout with the bag in your cart",
+     "click": "#addBtn",
+     "check": "location.pathname.endsWith('checkout.html')"
+    }
+   ],
+   "questions": [],
+   "risks": []
+  }
+ },
+ {
+  "match": [
+   "subscription",
+   "two weeks",
+   "fortnight"
+  ],
+  "edits": [
+   {
+    "file": "shop.html",
+    "old": "<option>Every month (save 10%)</option>",
+    "new": "<option>Every 2 weeks (save 10%)</option><option>Every month (save 10%)</option>"
+   }
+  ],
+  "result": {
+   "summary": "Customers can now subscribe to a delivery every two weeks, next to the monthly plan, at the same 10% discount.",
+   "changes": [
+    {
+     "what": "New Every 2 weeks option in the Delivery menu on the shop page.",
+     "why": "Espresso regulars drink a bag faster than a month; a shorter cycle keeps them from running out or buying elsewhere.",
+     "files": [
+      "shop.html"
+     ],
+     "request_ids": [
+      "demo-03"
+     ]
+    }
+   ],
+   "test_steps": [
+    {
+     "where": "shop.html",
+     "what": "Open the shop page and open the Delivery menu",
+     "expect": "Every 2 weeks (save 10%) is listed above Every month",
+     "check": "[...document.querySelectorAll('#plan option')].some(o => o.textContent.startsWith('Every 2 weeks'))",
+     "highlight": "#plan"
+    }
+   ],
+   "questions": [
+    "Should the two-week plan keep the 10% discount, or is a different price better for your margins?"
+   ],
+   "risks": [
+    "The Add to cart fix ships in its own bucket; on this branch alone the button still does nothing."
+   ]
+  }
+ },
+ {
+  "match": [
+   "typo",
+   "spelling",
+   "procede"
+  ],
+  "edits": [
+   {
+    "file": "checkout.html",
+    "old": "Procede to payment",
+    "new": "Proceed to payment"
+   }
+  ],
+  "result": {
+   "summary": "The spelling on the checkout button is corrected: it now reads Proceed to payment.",
+   "changes": [
+    {
+     "what": "The checkout button now reads Proceed to payment.",
+     "why": "A typo on the last step before paying makes a shop look careless right when trust matters most.",
+     "files": [
+      "checkout.html"
+     ],
+     "request_ids": [
+      "demo-04"
+     ]
+    }
+   ],
+   "test_steps": [
+    {
+     "where": "checkout.html",
+     "what": "Open the checkout",
+     "expect": "The button reads Proceed to payment",
+     "check": "document.getElementById('pay').textContent.trim() === 'Proceed to payment'",
+     "highlight": "#pay"
+    }
+   ],
+   "questions": [],
+   "risks": []
+  }
+ }
+]

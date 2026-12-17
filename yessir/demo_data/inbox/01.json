@@ -1,0 +1,3 @@
+{"id": "demo-01", "from_name": "Priya Nair", "from_addr": "priya@emberandoak.example.com", "date": "Mon, 07 Jun 2027 09:12:00 -0400",
+ "message_id": "<demo-01@emberandoak.example.com>", "subject": "Add to cart broken on phones",
+ "body": "Hi! Two customers wrote in that the Add to cart button on the shop page does nothing when they tap it on their phones. Could you take a look today?\n\nThanks,\nPriya"}

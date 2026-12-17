@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title · yessir</title>
+<style>/*STYLE*/
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.lede{font-size:17px;max-width:720px;margin:6px 0 0}
+.meta{font:12px var(--mono);color:var(--muted);margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.asks{list-style:none;margin:0;padding:0}.asks li{padding:10px 0;border-top:1px solid var(--line)}.asks li:first-child{border-top:0}
+.changes{list-style:none;margin:0;padding:0;counter-reset:c}
+.changes li{padding:12px 0;border-top:1px solid var(--line)}.changes li:first-child{border-top:0}
+.what{font-weight:600}.why{margin-top:4px;color:var(--muted)}.files{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.files code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.grid>section,.step-head>div{min-width:0}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start}
+.num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 14px var(--mono)}
+.do{font-weight:600;font-size:16px}.expect{margin-top:4px}.where{margin-top:6px;font:12.5px var(--mono);word-break:break-all}
+.note{margin-top:6px;font:12.5px var(--mono);color:var(--bad);overflow-wrap:anywhere}.note.soft{color:var(--muted)}
+.shots{display:flex;gap:14px;margin-top:14px;align-items:flex-start;overflow-x:auto}
+.shots figure{margin:0;flex:0 0 auto}.shots img{display:block;border:1px solid var(--line);border-radius:10px;height:300px;width:auto}
+@media (max-width:600px){.shots img{height:220px}}
+.shots figcaption{font:11px var(--mono);color:var(--muted);margin-top:4px}
+.draft{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.draft+.draft{margin-top:12px}.draft-head{font-size:13px;margin-bottom:8px;padding-right:64px;overflow-wrap:anywhere}
+.draft pre{white-space:pre-wrap;font:15px/1.55 var(--sans);margin:0}
+.copy{position:absolute;top:12px;right:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer;font:600 12px var(--sans)}
+video{width:100%;border-radius:14px;border:1px solid var(--line);background:#000}
+</style></head>
+<body><div class="wrap">
+<a class="brand" href="../index.html"><i></i>yessir · board</a>
+<h1>$title</h1>
+<div class="head">$pill $staging</div>
+<p class="lede">$result_summary</p>
+<div class="meta">$meta</div>
+$error
+
+<section><h2>Reply draft</h2>$drafts</section>
+
+<section><h2>Test it, step by step</h2><ol class="steps">$steps</ol></section>
+
+<div class="grid">
+<section><h2>What was done, and why</h2><div class="panel"><ul class="changes">$changes</ul></div></section>
+<section><h2>What they asked</h2><div class="panel"><ul class="asks">$asks</ul></div></section>
+</div>
+$extra
+$video
+<details><summary>Diff and lane log</summary><pre>$diffstat</pre><pre>$log</pre></details>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1400)})});
+</script>
+</body></html>

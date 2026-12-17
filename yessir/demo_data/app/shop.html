@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop · Ember &amp; Oak Coffee</title><link rel="stylesheet" href="style.css"></head>
+<body><header>Ember &amp; Oak<span>Small-batch coffee</span></header>
+<main><h1>Yirgacheffe, washed</h1>
+<form class="card" id="buy">
+<p class="muted">Bergamot, peach, black tea. 340 g bag.</p>
+<p class="price">$19.00</p>
+<label for="grind">Grind</label>
+<select id="grind"><option>Whole bean</option><option>Espresso</option><option>Filter</option><option>French press</option></select>
+<label for="plan">Delivery</label>
+<select id="plan"><option>One-time purchase</option><option>Every month (save 10%)</option></select>
+<label for="qty">Bags</label><input id="qty" type="number" min="1" value="1">
+<button class="add" id="addBtn" type="submit">Add to cart</button>
+</form></main>
+<script>
+document.getElementById('add-btn').addEventListener('click', function (e) {
+  e.preventDefault();
+  location.href = 'checkout.html?plan=' + encodeURIComponent(document.getElementById('plan').value);
+});
+</script>
+</body></html>

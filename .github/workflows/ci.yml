@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  leakgate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: python3 scripts/leakgate.py
+        env:
+          LEAKGATE_DENY: ${{ secrets.LEAKGATE_DENY }}
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: {python: ["3.10", "3.13"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "${{ matrix.python }}"}
+      - run: pip install '.[shots]' && python -m playwright install --with-deps chromium
+      - run: git config --global user.name ci && git config --global user.email ci@example.com
+      - run: python tests/smoke.py
