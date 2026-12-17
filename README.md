@@ -7,7 +7,7 @@ A proactive mailbox for developers: it reads a request email, does the work on a
 pipx install git+https://github.com/kilazi/yessir
 yessir demo
 ```
-The demo runs the whole loop in about 15 seconds on a made-up coffee roaster's inbox and its tiny online shop: no keys, no network. Then it opens the board on http://127.0.0.1:8770. Full-size: [board](docs/board.png) · [bucket report](docs/report.png) · [report on a phone](docs/report-phone.png).
+The demo runs the whole loop in well under a minute on a made-up coffee roaster's inbox and its tiny online shop: no keys, no network. Then it opens the board on http://127.0.0.1:8770. Full-size: [board](docs/board.png) · [bucket report](docs/report.png) · [report on a phone](docs/report-phone.png).
 
 ## How it works
 ```mermaid
